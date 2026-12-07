@@ -1,0 +1,106 @@
+# Minions Console Commands
+
+Open and close the console with `~`. The console pauses the game when you're the only human in the match.
+
+Status: **1.7.5.1**, **1.8** and **1.8.1** = in the game now. **idea** = not scheduled.
+
+Tags:
+- **[mod]**: changes the game. The match is marked "modified" and its replay is kept as is.
+- **[host]**: in multiplayer, only the host can use it.
+
+## Console
+
+| Command | What it does | Status |
+|---|---|---|
+| `help` | List the commands. | 1.7.5.1 |
+| `help <command>` | Explain one command. | 1.7.5.1 |
+| `clear` | Clear the console log. | 1.7.5.1 |
+| `echo <text>` | Print text to the log. | idea |
+
+Keys: Up and Down go through command history. Tab completes a command name.
+
+## Match settings (no slider limits) [mod] [host]
+
+These work during a match. The change is recorded in the replay.
+
+| Command | What it does | Status |
+|---|---|---|
+| `speed <percent>` | Game speed, e.g. `speed 300`. | 1.7.5.1 |
+| `towers <percent>` | Tower health. | 1.7.5.1 |
+| `respawn <percent>` | Respawn wait (0 = instant). | 1.7.5.1 |
+| `lives <n>` | Lives per tank (0 = unlimited). Works in any mode. | 1.7.5.1 |
+| `hillpoints <n>` | King of the Hill point limit. | 1.7.5.1 |
+| `hilltime <minutes>` | King of the Hill time limit. | 1.7.5.1 |
+
+## Timers [mod] [host]
+
+| Command | What it does | Status |
+|---|---|---|
+| `skip` | End the current timer: pick screen, Ready countdown, your respawn wait, or the KotH clock. | 1.7.5.1 |
+
+## Your tank [mod]
+
+| Command | What it does | Status |
+|---|---|---|
+| `level <n>` | Raise your tank to level n (it can't go down). | 1.7.5.1 |
+| `xp <n>` | Add experience. | 1.7.5.1 |
+
+## Match [mod] [host]
+
+| Command | What it does | Status |
+|---|---|---|
+| `win` | End the match; your team wins. | 1.7.5.1 |
+| `lose` | End the match; your team loses. | 1.7.5.1 |
+
+## Info
+
+| Command | What it does | Status |
+|---|---|---|
+| `fps` | Toggle a display of frames per second and CPU time per game tick. | 1.7.5.1 |
+| `version` | Show the version. | 1.7.5.1 |
+
+## Your settings
+
+| Command | What it does | Status |
+|---|---|---|
+| `name <name>` | Change your player name (from the next match). `name` alone shows it. | 1.7.5.1 |
+| `bind <key> <action>` | Bind a key to an action, e.g. `bind F stop`. | 1.7.5.1 |
+| `bind` | List the actions and their keys. | 1.7.5.1 |
+| `volume <sound 0-100> <music 0-100>` | Set the volumes. | idea |
+
+## Multiplayer (in the game's ~ console)
+
+| Command | What it does | Status |
+|---|---|---|
+| `say <text>` | Chat to everyone in your game. In a match, Enter opens this. | 1.8 |
+| `team <text>` | Chat to your team. In a match, Shift+Enter opens this. | 1.8 |
+| `ping` | Your round trip to the server. | 1.8 |
+| `players` | Who's in your game. | 1.8 |
+
+Online, the match settings, timers, `win` and `lose` are for the room's host. `level` and `xp` work for anyone and still mark the match modified.
+
+## Server console (MinionsServer)
+
+| Command | What it does | Status |
+|---|---|---|
+| `help [command]` | List the commands. | 1.8 |
+| `status` | Port, uptime, players, rooms, traffic. | 1.8 |
+| `players` | Who's online: name, address, room, ping, version. | 1.8 |
+| `rooms` | Games, their players, hash checks and desyncs. | 1.8 |
+| `say <text>` | Message everyone. | 1.8 |
+| `kick <player> [reason]` | Disconnect a player (a bot takes their tank). | 1.8 |
+| `ban <player or address>` | Kick and keep out (name and address). `unban` lifts it; `unban` alone lists bans. | 1.8 |
+| `close <room>` | Close a game; its players go back to the lobby. | 1.8 |
+| `ping <player>` | A player's round trip. | 1.8 |
+| `motd [text]` | Show or set the welcome message. | 1.8 |
+| `name [text]` | Show or set the server's name. | 1.8 |
+| `port <n>` | The port (in server.cfg; takes effect at startup). | 1.8 |
+| `delay [turns]` | Input delay for new matches (1-8; default 2). | 1.8 |
+| `netsim <lag ms> [jitter ms]` | Testing: delay everything the server sends. | 1.8 |
+| `shutdown` | Tell everyone and stop. | 1.8 |
+
+server.cfg (next to the server) runs these at startup. From 1.8.1 the server also writes logs/, replays/ and debugging/ in its folder.
+
+## Notes
+
+-
